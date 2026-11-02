@@ -1,44 +1,62 @@
 #!/bin/bash
 
-echo "--- Running: make_root_files_simul_wf ---"
+echo "--- Running: make_root_files_wf ---"
+
+# Environment setup
+module use /scigroup/cvmfs/hallb/clas12/sw/modulefiles
+module load clas12/5.7
+export ROOT=/u/scigroup/cvmfs/hallb/clas12/sw/almalinux9-gcc11/local/root/6.36.04/
 
 # Programs directories
-HIPO2ROOT="./bin/hipo2root" #hipo2root
-MAKENTUPLES="./bin/make_ntuples" #makentuples
+HIPO2ROOT="/work/clas12/rg-e/antorad/clas12-rge-analysis/bin/hipo2root" #hipo2root bruno
+MAKENTUPLES="/work/clas12/rg-e/antorad/clas12-rge-analysis/bin/make_ntuples" #makentuples
 
-# Define the number of files to process in each subdirectory
+# Define default flags (set to true to process all, false to process a fixed number)
 NUM_FILES_TO_PROCESS=3
-
-# Define the flag to process all files (set to true to process all, false to process a fixed number)
+F_FLAG_H2R=""
+F_FLAG_MNT=""
+LABEL="UNK"
 PROCESS_ALL_FILES=false
 
 # Parse command-line options
-while getopts "aj:" opt; do
+while getopts "ab:j:t:c:" opt; do
   case $opt in
-    a) PROCESS_ALL_FILES=true ;;
-    j) JOB_NUMBER=$OPTARG ;;
-    \?) echo "Invalid option: -$OPTARG" >&2 ;;
+    a) PROCESS_ALL_FILES=true;;
+    b)
+       if [ "$OPTARG" == "dc" ]; then
+           LABEL="dc"
+       elif [ "$OPTARG" == "dc_fmt" ]; then
+           F_FLAG_H2R="-f"
+           F_FLAG_MNT="-f 2"
+           LABEL="dc_fmt"
+       else
+           echo "Wrong bank name"
+           exit 1
+       fi ;;
+    r) JOB_NUMBER=$OPTARG;;
+    c) CONFIG=$OPTARG;; # target config (C, Al, Cu, Sn or Pb)
+    t) TARGET=$OPTARG;; # s or l (solid or LD2)
+    \?) echo "Invalid option: -$OPTARG" >&2;;
   esac
 done
 
-# Directories necessary
-HIPO_DIR="/volatile/clas12/osg/antorad/job_$JOB_NUMBER/output/"
-WORK_DIR="root_io/simul/$JOB_NUMBER"
+echo "--- Processing run: $JOB_NUMBER with target: $CONFIG $TARGET and $LABEL banks ---"
 
+# Directories necessary
+echo "Processing JOB_NUMBER: $JOB_NUMBER"
+HIPO_DIR="job_${CONFIG}_${TARGET}/"
+OUT_DIR="/volatile/clas12/antorad/rge/simul/pass1/${CONFIG}_D2/${TARGET}/"
 mkdir -p $OUT_DIR
+
+# Create a separate work dir for each run in the list
+WORK_DIR=root_io/simul/${LABEL}/$JOB_NUMBER
 mkdir -p $WORK_DIR
 
-# Iterate over each subdirectory in the run list
 if [ -d "$HIPO_DIR" ]; then
     echo "Checking directory: $HIPO_DIR"
-    # Find all files with the specified extension in the current subdirectory
+    # Find all files with the subdirectory
     FILES=($(find "$HIPO_DIR" -maxdepth 1 -type f -name "*"))
     FILE_COUNT=0
-
-    #Get target and create output directory
-    TARGET=$(ls "$HIPO_DIR"/RGE_*.hipo | head -n 1 | sed -E 's|.*/RGE_([^ -]+)-.*|\1|')
-    OUT_DIR="/volatile/clas12/antorad/rge/simul/$TARGET/"
-
     # Process files based on the flag
     for FILE in "${FILES[@]}"; do
         if [ "$PROCESS_ALL_FILES" = false ] && [ "$FILE_COUNT" -ge "$NUM_FILES_TO_PROCESS" ]; then
@@ -46,22 +64,27 @@ if [ -d "$HIPO_DIR" ]; then
         fi
 
         echo "Processing file: $FILE"
-        # Run hipo2root
-        $HIPO2ROOT -s -w $WORK_DIR $FILE
-        # Run make_ntuples and change name of the output
-        $MAKENTUPLES -s -w $WORK_DIR $WORK_DIR/banks_*.root
-        mv $WORK_DIR/ntuples_dc_*.root $WORK_DIR/${FILE_COUNT}_ntuples_dc.root
-        mv $WORK_DIR/banks_*.root $WORK_DIR/${FILE_COUNT}_banks.root
+        # Extract the file number between 'evio' and 'hipo' using sed and remove leading zeros
+        FILE_NUMBER=$(echo "$FILE" | sed -E 's/.*-([0-9]{1,4})\.hipo$/\1/')
+        echo "Extracted FILE_NUMBER: $FILE_NUMBER"
+        # Run hipo2root and rename the output
+        $HIPO2ROOT $F_FLAG_H2R -s -w $WORK_DIR "$FILE"
+        # Run make_ntuples
+        echo "Making ntuples"
+        $MAKENTUPLES $F_FLAG_MNT -s -w $WORK_DIR $WORK_DIR/banks_*.root
+        # Rename banks and tuples root files
+        mv $WORK_DIR/ntuples_${LABEL}_*.root $WORK_DIR/${FILE_NUMBER}_ntuples_${LABEL}.root
+        mv $WORK_DIR/banks_*.root $WORK_DIR/${FILE_NUMBER}_banks.root
         FILE_COUNT=$((FILE_COUNT + 1))
     done
 
-    # Merge all root files into one and move them to output directory
-    echo "Merging root banks"
-    hadd -f $WORK_DIR/ntuples_dc_${JOB_NUMBER}.root $WORK_DIR/*_ntuples_dc.root
-    mkdir -p $OUT_DIR/ntuple_files
-    mkdir -p $OUT_DIR/banks_root_files/$JOB_NUMBER
-    mv $WORK_DIR/ntuples_dc_${JOB_NUMBER}.root $(printf $OUT_DIR/ntuple_files/ntuples_dc_%06d.root $JOB_NUMBER)
-    mv $WORK_DIR/*_banks.root $OUT_DIR/banks_root_files/$JOB_NUMBER
+    # Merge all root output files into one
+    hadd -f $WORK_DIR/ntuples_${LABEL}_$JOB_NUMBER.root $WORK_DIR/*_ntuples_${LABEL}.root
+    # Moving final files into volatile
+    mkdir -p $OUT_DIR/$LABEL/ntuple_files
+    mkdir -p $OUT_DIR/$LABEL/banks_root_files/$JOB_NUMBER
+    mv $WORK_DIR/ntuples_${LABEL}_$JOB_NUMBER.root $OUT_DIR/$LABEL/ntuple_files
+    mv $WORK_DIR/*_banks.root $OUT_DIR/$LABEL/banks_root_files/$JOB_NUMBER
     #rm -rf $WORK_DIR
 else
     echo "Directory $HIPO_DIR does not exist."
