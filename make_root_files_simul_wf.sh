@@ -33,7 +33,7 @@ while getopts "ab:j:t:c:" opt; do
            echo "Wrong bank name"
            exit 1
        fi ;;
-    r) JOB_NUMBER=$OPTARG;;
+    j) JOB_NUMBER=$OPTARG;;
     c) CONFIG=$OPTARG;; # target config (C, Al, Cu, Sn or Pb)
     t) TARGET=$OPTARG;; # s or l (solid or LD2)
     \?) echo "Invalid option: -$OPTARG" >&2;;

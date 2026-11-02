@@ -1,18 +1,17 @@
 #!/bin/bash
 
+BANKS="dc_fmt"
+
 # Parse command-line options
 while getopts "c:t:" opt; do
   case $opt in
     c) CONFIG=$OPTARG;; # target config (C, Al, Cu, Sn or Pb)
-    t) TARGET=$OPTARG;; # s or l (solid or LD2)
+    t) TARGET=$OPTARG;; # solid or LD2
     \?) echo "Invalid option: -$OPTARG" >&2;;
   esac
 done
 
-TARGET=$1
-BANKS="dc_fmt"
-
-WORKFLOW_NAME="rge_simul_tuples_${TARGET}_${BANKS}"
+WORKFLOW_NAME="rge_simul_tuples_${CONFIG}_${TARGET}_${BANKS}"
 
 # Create workflow
 swif2 create $WORKFLOW_NAME
@@ -37,5 +36,3 @@ swif2 add-job $WORKFLOW_NAME \
 
 # Run workflow
 swif2 run $WORKFLOW_NAME
-
-simulation-test/torus-1/C_D2/solid/
