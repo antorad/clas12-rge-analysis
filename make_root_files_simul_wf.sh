@@ -44,7 +44,8 @@ echo "--- Processing run: $JOB_NUMBER with target: $CONFIG $TARGET and $LABEL ba
 
 # Directories necessary
 echo "Processing JOB_NUMBER: $JOB_NUMBER"
-HIPO_DIR="job_${CONFIG}_${TARGET}/"
+#HIPO_DIR="job_${CONFIG}_${TARGET}/"
+HIPO_DIR="/work/clas12/rg-e/simulation-test/torus-1/${CONFIG}_D2/${TARGET}/"
 OUT_DIR="/volatile/clas12/antorad/rge/simul/pass1/${CONFIG}_D2/${TARGET}/"
 mkdir -p $OUT_DIR
 

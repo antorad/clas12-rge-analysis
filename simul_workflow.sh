@@ -19,11 +19,11 @@ swif2 create $WORKFLOW_NAME
 # Loop over job numbers from file and add jobs to workflow
 #while read -r JOB_NUMBER; do
 INPUT_CMD=""
-for work_path in $(ls /work/clas12/rg-e/simulation-test/torus-1/${CONFIG}_D2/${TARGET}/*); do
-    FILENAME=$(basename "$work_path")
-    # Append an -input flag for EVERY file to the command string
-    INPUT_CMD="$INPUT_CMD -input job_${CONFIG}_${TARGET}/${FILENAME} file:${work_path}" #Change later to job number (maybe)
-done
+#for work_path in $(ls /work/clas12/rg-e/simulation-test/torus-1/${CONFIG}_D2/${TARGET}/*); do
+#    FILENAME=$(basename "$work_path")
+#    # Append an -input flag for EVERY file to the command string
+#    INPUT_CMD="$INPUT_CMD -input job_${CONFIG}_${TARGET}/${FILENAME} file:${work_path}" #Change later to job number (maybe)
+#done
 swif2 add-job $WORKFLOW_NAME \
     -name job_${CONFIG}_${TARGET} \
     -partition production \
