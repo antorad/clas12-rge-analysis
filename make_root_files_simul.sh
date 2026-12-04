@@ -20,6 +20,7 @@ while getopts "ab:j:t:c:" opt; do
     a) PROCESS_ALL_FILES=true;;
     b)
        if [ "$OPTARG" == "dc" ]; then
+           F_FLAG_MNT="-f 0"
            LABEL="dc"
        elif [ "$OPTARG" == "dc_fmt" ]; then
            F_FLAG_H2R="-f"
