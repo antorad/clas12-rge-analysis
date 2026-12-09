@@ -523,9 +523,11 @@ static int run(
     int trigger_counter = 0;
     int pionp_counter   = 0;
     int pionm_counter   = 0;
+    double weight = 1;
 
     // Loop through events in input file.
     for (lint event = 0; event < n_events; ++event) {
+        weight = 1;
         // Print fancy progress bar.
         if (!debug) rge_pbar_update(event);
 
@@ -555,7 +557,7 @@ static int run(
             double ebeam   = rge_get_double(&bmcevent, "ebeam", 0);
             int targetid   = rge_get_double(&bmcevent, "targetid", 0);
             int processid  = rge_get_double(&bmcevent, "processid", 0);
-            double weight  = rge_get_double(&bmcevent, "weight", 0);
+            weight  = rge_get_double(&bmcevent, "weight", 0);
 
             bool trigger_exist  = false;
             for (uint pos = 0; pos < bmcpart.nrows; ++pos)
@@ -694,7 +696,7 @@ static int run(
             // Fill TNtuple with trigger electron information.
             Float_t arr[RGE_VARS_SIZE];
             if (rge_fill_ntuples_arr(
-                    arr, part_trigger, part_trigger, run_no, event, start_time,
+                    arr, part_trigger, part_trigger, run_no, event, start_time, weight,
                     status, energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN,
                     energy_ECOU, time_tof, path_tof, time_cal, path_cal,
                     nphe_LTCC, nphe_HTCC, PCAL_U, PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge,
@@ -791,7 +793,7 @@ static int run(
             // Llamamos a la funcion de llenado.
             // Nota: Pasamos photon_part como la particula, y part_trigger (el electron) como referencia
             if (rge_fill_ntuples_arr(
-                    arr, photon_part, part_trigger, run_no, event, start_time, status,
+                    arr, photon_part, part_trigger, run_no, event, start_time, weight, status,
                     energy_beam, -100.0, -100.0, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU, time_tof,
                     path_tof, time_cal, path_cal, 0, 0, PCAL_U, PCAL_V, PCAL_W, -999, -999, -999,-999, -999, -999,-999, -999, -999 // No Cherenkov para fotones
             )) continue;
@@ -904,7 +906,7 @@ static int run(
             //     RGE_VARS.
             Float_t arr[RGE_VARS_SIZE];
             if (rge_fill_ntuples_arr(
-                    arr, part, part_trigger, run_no, event, start_time, status,
+                    arr, part, part_trigger, run_no, event, start_time, weight, status,
                     energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU,
                     time_tof, path_tof, time_cal, path_cal, nphe_LTCC, nphe_HTCC, PCAL_U,
                     PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y

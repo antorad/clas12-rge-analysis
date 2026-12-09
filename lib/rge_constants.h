@@ -56,7 +56,7 @@ typedef struct {
 #define RGE_VZHIGHCUT   26.1197 /** vz must be below this. */
 
 /** Variable array data. */
-#define RGE_VARS_SIZE 56
+#define RGE_VARS_SIZE 57
 extern const char *RGE_VARS[RGE_VARS_SIZE];
 #define RGE_MC_VARS_SIZE 34
 extern const char *RGE_MC_VARS[RGE_MC_VARS_SIZE];
@@ -66,74 +66,75 @@ const RGE_VAR RGE_RUNNO   = {.addr = 0, .name = "run_num"};
 const RGE_VAR RGE_EVENTNO = {.addr = 1, .name = "event_num"};
 const RGE_VAR RGE_BEAME   = {.addr = 2, .name = "E_beam"};
 const RGE_VAR RGE_START   = {.addr = 3, .name = "start_time"};
+const RGE_VAR RGE_WEIGHT   = {.addr = 4, .name = "weight"};
 
 /** Particle variables. */
-const RGE_VAR RGE_PID    = {.addr =  4, .name = "pid"};
-const RGE_VAR RGE_CHARGE = {.addr =  5, .name = "charge"}; // Unit: e
-const RGE_VAR RGE_STATUS = {.addr =  6, .name = "status"};
-const RGE_VAR RGE_MASS   = {.addr =  7, .name = "mass"}; // Unit: GeV
-const RGE_VAR RGE_VX     = {.addr =  8, .name = "vx"}; // Unit: cm
-const RGE_VAR RGE_VY     = {.addr =  9, .name = "vy"}; // Unit: cm
-const RGE_VAR RGE_VZ     = {.addr = 10, .name = "vz"}; // Unit: cm
-const RGE_VAR RGE_VT     = {.addr = 11, .name = "vt"}; // Unit: ns
-const RGE_VAR RGE_PX     = {.addr = 12, .name = "px"}; // Unit: GeV
-const RGE_VAR RGE_PY     = {.addr = 13, .name = "py"}; // Unit: GeV
-const RGE_VAR RGE_PZ     = {.addr = 14, .name = "pz"}; // Unit: GeV
-const RGE_VAR RGE_P      = {.addr = 15, .name = "p"}; // Unit: GeV
-const RGE_VAR RGE_THETA  = {.addr = 16, .name = "theta"}; // Unit: rad
-const RGE_VAR RGE_PHI    = {.addr = 17, .name = "phi"};  // Unit: rad
-const RGE_VAR RGE_BETA   = {.addr = 18, .name = "beta"};
-const RGE_VAR RGE_TRIGGERSTATUS   = {.addr = 19, .name = "trigger_status"}; // 0 if particle is not the trigger electron, 1 if particle is the trigger electron
-const RGE_VAR RGE_SECTOR = {.addr = 20, .name = "sector"}; // Sector name
+const RGE_VAR RGE_PID    = {.addr =  5, .name = "pid"};
+const RGE_VAR RGE_CHARGE = {.addr =  6, .name = "charge"}; // Unit: e
+const RGE_VAR RGE_STATUS = {.addr =  7, .name = "status"};
+const RGE_VAR RGE_MASS   = {.addr =  8, .name = "mass"}; // Unit: GeV
+const RGE_VAR RGE_VX     = {.addr =  9, .name = "vx"}; // Unit: cm
+const RGE_VAR RGE_VY     = {.addr = 10, .name = "vy"}; // Unit: cm
+const RGE_VAR RGE_VZ     = {.addr = 11, .name = "vz"}; // Unit: cm
+const RGE_VAR RGE_VT     = {.addr = 12, .name = "vt"}; // Unit: ns
+const RGE_VAR RGE_PX     = {.addr = 13, .name = "px"}; // Unit: GeV
+const RGE_VAR RGE_PY     = {.addr = 14, .name = "py"}; // Unit: GeV
+const RGE_VAR RGE_PZ     = {.addr = 15, .name = "pz"}; // Unit: GeV
+const RGE_VAR RGE_P      = {.addr = 16, .name = "p"}; // Unit: GeV
+const RGE_VAR RGE_THETA  = {.addr = 17, .name = "theta"}; // Unit: rad
+const RGE_VAR RGE_PHI    = {.addr = 18, .name = "phi"};  // Unit: rad
+const RGE_VAR RGE_BETA   = {.addr = 19, .name = "beta"};
+const RGE_VAR RGE_TRIGGERSTATUS   = {.addr = 20, .name = "trigger_status"}; // 0 if particle is not the trigger electron, 1 if particle is the trigger electron
+const RGE_VAR RGE_SECTOR = {.addr = 21, .name = "sector"}; // Sector name
 
 /** Tracking variables. */
-const RGE_VAR RGE_CHI2 = {.addr = 21, .name = "chi2"};
-const RGE_VAR RGE_NDF        = {.addr = 22, .name = "NDF"};
-const RGE_VAR RGE_FMTLAYERS  = {.addr = 23, .name = "FMT_layers"}; // Number of FMT layers used to reconstruct the particle.
+const RGE_VAR RGE_CHI2 = {.addr = 22, .name = "chi2"};
+const RGE_VAR RGE_NDF        = {.addr = 23, .name = "NDF"};
+const RGE_VAR RGE_FMTLAYERS  = {.addr = 24, .name = "FMT_layers"}; // Number of FMT layers used to reconstruct the particle.
 
 /** Trajectory variables. */
-const RGE_VAR RGE_DCR1EDGE = {.addr = 24, .name = "DC_R1_edge"}; // Unit: cm
-const RGE_VAR RGE_DCR2EDGE = {.addr = 25, .name = "DC_R2_edge"}; // Unit: cm
-const RGE_VAR RGE_DCR3EDGE = {.addr = 26, .name = "DC_R3_edge"}; // Unit: cm
-const RGE_VAR RGE_DCR1X = {.addr = 27, .name = "DC_R1_x"}; // Unit: cm
-const RGE_VAR RGE_DCR2X = {.addr = 28, .name = "DC_R2_x"}; // Unit: cm
-const RGE_VAR RGE_DCR3X = {.addr = 29, .name = "DC_R3_x"}; // Unit: cm
-const RGE_VAR RGE_DCR1Y = {.addr = 30, .name = "DC_R1_y"}; // Unit: cm
-const RGE_VAR RGE_DCR2Y = {.addr = 31, .name = "DC_R2_y"}; // Unit: cm
-const RGE_VAR RGE_DCR3Y = {.addr = 32, .name = "DC_R3_y"}; // Unit: cm
+const RGE_VAR RGE_DCR1EDGE = {.addr = 25, .name = "DC_R1_edge"}; // Unit: cm
+const RGE_VAR RGE_DCR2EDGE = {.addr = 26, .name = "DC_R2_edge"}; // Unit: cm
+const RGE_VAR RGE_DCR3EDGE = {.addr = 27, .name = "DC_R3_edge"}; // Unit: cm
+const RGE_VAR RGE_DCR1X = {.addr = 28, .name = "DC_R1_x"}; // Unit: cm
+const RGE_VAR RGE_DCR2X = {.addr = 29, .name = "DC_R2_x"}; // Unit: cm
+const RGE_VAR RGE_DCR3X = {.addr = 30, .name = "DC_R3_x"}; // Unit: cm
+const RGE_VAR RGE_DCR1Y = {.addr = 31, .name = "DC_R1_y"}; // Unit: cm
+const RGE_VAR RGE_DCR2Y = {.addr = 32, .name = "DC_R2_y"}; // Unit: cm
+const RGE_VAR RGE_DCR3Y = {.addr = 33, .name = "DC_R3_y"}; // Unit: cm
 
 /** Calorimeter variables. */
-const RGE_VAR RGE_PCALE = {.addr = 33, .name = "E_PCAL"}; // Unit: GeV 
-const RGE_VAR RGE_ECINE = {.addr = 34, .name = "E_ECIN"}; // Unit: GeV
-const RGE_VAR RGE_ECOUE = {.addr = 35, .name = "E_ECOU"}; // Unit: GeV
-const RGE_VAR RGE_TOTE  = {.addr = 36, .name = "E_total"}; // Unit: GeV
-const RGE_VAR RGE_PCALU    = {.addr = 37, .name = "PCAL_U"}; // Unit: GeV
-const RGE_VAR RGE_PCALV    = {.addr = 38, .name = "PCAL_V"}; // Unit: cm
-const RGE_VAR RGE_PCALW    = {.addr = 39, .name = "PCAL_W"}; // Unit: cm
-const RGE_VAR RGE_TIMECAL = {.addr = 40, .name = "time_cal"}; // Unit: ns
-const RGE_VAR RGE_PATHCAL = {.addr = 41, .name = "path_cal"}; // Unit: cm
+const RGE_VAR RGE_PCALE = {.addr = 34, .name = "E_PCAL"}; // Unit: GeV 
+const RGE_VAR RGE_ECINE = {.addr = 35, .name = "E_ECIN"}; // Unit: GeV
+const RGE_VAR RGE_ECOUE = {.addr = 36, .name = "E_ECOU"}; // Unit: GeV
+const RGE_VAR RGE_TOTE  = {.addr = 37, .name = "E_total"}; // Unit: GeV
+const RGE_VAR RGE_PCALU    = {.addr = 38, .name = "PCAL_U"}; // Unit: GeV
+const RGE_VAR RGE_PCALV    = {.addr = 39, .name = "PCAL_V"}; // Unit: cm
+const RGE_VAR RGE_PCALW    = {.addr = 40, .name = "PCAL_W"}; // Unit: cm
+const RGE_VAR RGE_TIMECAL = {.addr = 41, .name = "time_cal"}; // Unit: ns
+const RGE_VAR RGE_PATHCAL = {.addr = 42, .name = "path_cal"}; // Unit: cm
 
 /** Scintillator variables. */
-const RGE_VAR RGE_TIMETOF = {.addr = 42, .name = "time_tof"}; // Unit: ns
-const RGE_VAR RGE_PATHTOF = {.addr = 43, .name = "path_tof"}; // Unit: cm
+const RGE_VAR RGE_TIMETOF = {.addr = 43, .name = "time_tof"}; // Unit: ns
+const RGE_VAR RGE_PATHTOF = {.addr = 44, .name = "path_tof"}; // Unit: cm
 
 /** Cherenkov counters variables. */
-const RGE_VAR RGE_NPHELTCC = {.addr = 44, .name = "Nphe_LTCC"};
-const RGE_VAR RGE_NPHEHTCC = {.addr = 45, .name = "Nphe_HTCC"};
+const RGE_VAR RGE_NPHELTCC = {.addr = 45, .name = "Nphe_LTCC"};
+const RGE_VAR RGE_NPHEHTCC = {.addr = 46, .name = "Nphe_HTCC"};
 
 /** DIS variables. */
-const RGE_VAR RGE_Q2 = {.addr = 46, .name = "Q2"}; // Unit: GeV^2
-const RGE_VAR RGE_NU = {.addr = 47, .name = "nu"}; // Unit: GeV
-const RGE_VAR RGE_XB = {.addr = 48, .name = "x_bjorken"};
-const RGE_VAR RGE_YB = {.addr = 49, .name = "y_bjorken"};
-const RGE_VAR RGE_W2 = {.addr = 50, .name = "W2"}; // Unit: GeV
+const RGE_VAR RGE_Q2 = {.addr = 47, .name = "Q2"}; // Unit: GeV^2
+const RGE_VAR RGE_NU = {.addr = 48, .name = "nu"}; // Unit: GeV
+const RGE_VAR RGE_XB = {.addr = 49, .name = "x_bjorken"};
+const RGE_VAR RGE_YB = {.addr = 50, .name = "y_bjorken"};
+const RGE_VAR RGE_W2 = {.addr = 51, .name = "W2"}; // Unit: GeV
 
 /** SIDIS variables. */
-const RGE_VAR RGE_ZH      = {.addr = 51, .name = "z_h"};
-const RGE_VAR RGE_PT2     = {.addr = 52, .name = "p_T2"}; // Unit: GeV^2
-const RGE_VAR RGE_PL2     = {.addr = 53, .name = "p_L2"}; // Unit: GeV^2
-const RGE_VAR RGE_PHIPQ   = {.addr = 54, .name = "phi_PQ"}; // Unit: rad
-const RGE_VAR RGE_THETAPQ = {.addr = 55, .name = "theta_PQ"}; // Unit: rad
+const RGE_VAR RGE_ZH      = {.addr = 52, .name = "z_h"};
+const RGE_VAR RGE_PT2     = {.addr = 53, .name = "p_T2"}; // Unit: GeV^2
+const RGE_VAR RGE_PL2     = {.addr = 54, .name = "p_L2"}; // Unit: GeV^2
+const RGE_VAR RGE_PHIPQ   = {.addr = 55, .name = "phi_PQ"}; // Unit: rad
+const RGE_VAR RGE_THETAPQ = {.addr = 56, .name = "theta_PQ"}; // Unit: rad
 
 /** MC variables */
 const RGE_VAR RGE_MC_RUNNO   = {.addr = 0, .name = "run_num"};
