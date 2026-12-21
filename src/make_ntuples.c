@@ -883,7 +883,7 @@ static int run(
             )) return 1;
 
             //Get DC edge distances for each region
-            double DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y;
+            double DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R1_z, DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z;
             if (get_dc_edge(
                     &btraj, pindex, &DC_R1_edge, &DC_R2_edge, &DC_R3_edge,  &DC_R1_x, &DC_R1_y, &DC_R1_z, &DC_R2_x, &DC_R2_y, &DC_R2_z, &DC_R3_x, &DC_R3_y, &DC_R3_z
             )) return 1;
