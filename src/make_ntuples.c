@@ -271,8 +271,9 @@ static int get_pcal_distance(
  */
 static int get_dc_edge(
         rge_hipobank *trajectory, uint pindex, double *DC_R1_edge, double *DC_R2_edge,
-        double *DC_R3_edge, double *DC_R1_x, double *DC_R1_y, double *DC_R2_x,
-        double *DC_R2_y, double *DC_R3_x, double *DC_R3_y
+        double *DC_R3_edge, double *DC_R1_x, double *DC_R1_y, double *DC_R1_z,
+        double *DC_R2_x, double *DC_R2_y, double *DC_R2_z,
+        double *DC_R3_x, double *DC_R3_y, double *DC_R3_z
 ) {
     *DC_R1_edge = -999;
     *DC_R2_edge = -999;
@@ -283,6 +284,9 @@ static int get_dc_edge(
     *DC_R1_y = -999;
     *DC_R2_y = -999;
     *DC_R3_y = -999;
+    *DC_R1_z = -999;
+    *DC_R2_z = -999;
+    *DC_R3_z = -999;
 
     for (uint i = 0; i < trajectory->nrows; ++i) {
         if (rge_get_uint(trajectory,"pindex",i) != pindex ||
@@ -294,16 +298,19 @@ static int get_dc_edge(
             *DC_R1_edge = rge_get_double(trajectory, "edge", i);
             *DC_R1_x = rge_get_double(trajectory, "x", i);
             *DC_R1_y = rge_get_double(trajectory, "y", i);
+            *DC_R1_z = rge_get_double(trajectory, "z", i);
         }
         else if (layer == DC_R2_LYR){
             *DC_R2_edge = rge_get_double(trajectory, "edge", i);
             *DC_R2_x = rge_get_double(trajectory, "x", i);
             *DC_R2_y = rge_get_double(trajectory, "y", i);
+            *DC_R2_z = rge_get_double(trajectory, "z", i);
         }
         else if (layer == DC_R3_LYR){
             *DC_R3_edge = rge_get_double(trajectory, "edge", i);
             *DC_R3_x = rge_get_double(trajectory, "x", i);
             *DC_R3_y = rge_get_double(trajectory, "y", i);
+            *DC_R3_z = rge_get_double(trajectory, "z", i);
         }
         else {
             return 1;
@@ -663,9 +670,9 @@ static int run(
             )) return 1;
 
             //Get DC edge distances for each region
-            double DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y;
+            double DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R1_z, DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z;
             if (get_dc_edge(
-                    &btraj, pindex, &DC_R1_edge, &DC_R2_edge, &DC_R3_edge,  &DC_R1_x, &DC_R1_y, &DC_R2_x, &DC_R2_y, &DC_R3_x, &DC_R3_y
+                    &btraj, pindex, &DC_R1_edge, &DC_R2_edge, &DC_R3_edge,  &DC_R1_x, &DC_R1_y, &DC_R1_z, &DC_R2_x, &DC_R2_y, &DC_R2_z, &DC_R3_x, &DC_R3_y, &DC_R3_z
             )) return 1;
 
             // Get number of photoelectrons from Cherenkov counters.
@@ -700,7 +707,7 @@ static int run(
                     status, energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN,
                     energy_ECOU, time_tof, path_tof, time_cal, path_cal,
                     nphe_LTCC, nphe_HTCC, PCAL_U, PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge,
-                    DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y
+                    DC_R1_x, DC_R1_y, DC_R1_z, DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z
             )) return 1;
 
             tree_out->Fill(arr);
@@ -795,7 +802,8 @@ static int run(
             if (rge_fill_ntuples_arr(
                     arr, photon_part, part_trigger, run_no, event, start_time, weight, status,
                     energy_beam, -100.0, -100.0, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU, time_tof,
-                    path_tof, time_cal, path_cal, 0, 0, PCAL_U, PCAL_V, PCAL_W, -999, -999, -999,-999, -999, -999,-999, -999, -999 // No Cherenkov para fotones
+                    path_tof, time_cal, path_cal, 0, 0, PCAL_U, PCAL_V, PCAL_W,             // No Cherenkov para fotones
+                    -999, -999, -999,-999, -999, -999,-999, -999, -999,-999, -999, -999     // No DC para fotones
             )) continue;
 
             tree_out->Fill(arr);
@@ -877,7 +885,7 @@ static int run(
             //Get DC edge distances for each region
             double DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y;
             if (get_dc_edge(
-                    &btraj, pos, &DC_R1_edge, &DC_R2_edge, &DC_R3_edge, &DC_R1_x, &DC_R1_y, &DC_R2_x, &DC_R2_y, &DC_R3_x, &DC_R3_y
+                    &btraj, pindex, &DC_R1_edge, &DC_R2_edge, &DC_R3_edge,  &DC_R1_x, &DC_R1_y, &DC_R1_z, &DC_R2_x, &DC_R2_y, &DC_R2_z, &DC_R3_x, &DC_R3_y, &DC_R3_z
             )) return 1;
 
             // Get Cherenkov counters data.
@@ -909,7 +917,8 @@ static int run(
                     arr, part, part_trigger, run_no, event, start_time, weight, status,
                     energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU,
                     time_tof, path_tof, time_cal, path_cal, nphe_LTCC, nphe_HTCC, PCAL_U,
-                    PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R2_x, DC_R2_y, DC_R3_x, DC_R3_y
+                    PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R1_z,
+                    DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z
             )) return 1;
 
             tree_out->Fill(arr);
