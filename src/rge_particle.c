@@ -363,9 +363,9 @@ int rge_fill_ntuples_arr(
     arr[RGE_DCR1Y.addr] = DC_R1_y;
     arr[RGE_DCR2Y.addr] = DC_R2_y;
     arr[RGE_DCR3Y.addr] = DC_R3_y;
-    arr[RGE_DCR1Y.addr] = DC_R1_z;
-    arr[RGE_DCR2Y.addr] = DC_R2_z;
-    arr[RGE_DCR3Y.addr] = DC_R3_z;
+    arr[RGE_DCR1Z.addr] = DC_R1_z;
+    arr[RGE_DCR2Z.addr] = DC_R2_z;
+    arr[RGE_DCR3Z.addr] = DC_R3_z;
 
     // Calorimeter.
     arr[RGE_PCALE.addr] = pcal_energy;
