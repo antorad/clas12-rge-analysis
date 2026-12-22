@@ -106,6 +106,7 @@ static std::map<
         {"layer",    entry_init("REC::Traj::layer",    BYTE)},
         {"x",        entry_init("REC::Traj::x",        FLOAT)},
         {"y",        entry_init("REC::Traj::y",        FLOAT)},
+        {"z",        entry_init("REC::Traj::z",        FLOAT)},
         {"edge",     entry_init("REC::Traj::edge",     FLOAT)}
     }},
     {RGE_RECFTRACK, {
