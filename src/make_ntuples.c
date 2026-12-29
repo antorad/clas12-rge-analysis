@@ -695,7 +695,7 @@ static int run(
 
             // Get miscellaneous data.
             int status  = rge_get_double(&bpart, "status", pindex);
-            int chi2pid  = rge_get_double(&bpart, "chi2pid", pindex);
+            double chi2pid  = rge_get_double(&bpart, "chi2pid", pindex);
             double chi2 = rge_get_double(&btrk,  "chi2",   pos);
             double ndf  = rge_get_double(&btrk,  "NDF",    pos);
 
@@ -805,7 +805,7 @@ static int run(
             
             // status del banco de particulas
             int status = rge_get_double(&bpart, "status", pos);
-            int chi2pid  = rge_get_double(&bpart, "chi2pid", pos);
+            double chi2pid  = rge_get_double(&bpart, "chi2pid", pos);
 
             //Get start time of the event
             double start_time = rge_get_double(&bevent, "startTime", 0);
@@ -912,7 +912,7 @@ static int run(
 
             // Get miscellaneous data.
             int status  = rge_get_double(&bpart, "status", pindex);
-            int chi2pid = rge_get_double(&bpart, "chi2pid", pindex);
+            double chi2pid = rge_get_double(&bpart, "chi2pid", pindex);
             double chi2 = rge_get_double(&btrk,  "chi2",   pos);
             double ndf  = rge_get_double(&btrk,  "NDF",    pos);
 
