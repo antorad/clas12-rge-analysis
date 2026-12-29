@@ -233,11 +233,16 @@ static int get_deposited_energy(
  */
 static int get_pcal_distance(
         rge_hipobank *calorimeter, uint pindex, double *PCAL_U,
-        double *PCAL_V, double *PCAL_W
+        double *PCAL_V, double *PCAL_W, double *PCAL_x,
+        double *PCAL_y, double *PCAL_z, int *PCAL_sector
 ) {
     *PCAL_U = -999;
     *PCAL_V = -999;
     *PCAL_W = -999;
+    *PCAL_x = -999;
+    *PCAL_y = -999;
+    *PCAL_z = -999;
+    *PCAL_sector = -1;
 
     for (uint i = 0; i < calorimeter->nrows; ++i) {
         if (rge_get_uint(calorimeter,"pindex",i) != pindex) continue;
@@ -248,6 +253,10 @@ static int get_pcal_distance(
             *PCAL_U = rge_get_double(calorimeter, "lu", i);
             *PCAL_V = rge_get_double(calorimeter, "lv", i);
             *PCAL_W = rge_get_double(calorimeter, "lw", i);
+            *PCAL_x = rge_get_double(calorimeter, "x", i);
+            *PCAL_y = rge_get_double(calorimeter, "y", i);
+            *PCAL_z = rge_get_double(calorimeter, "z", i);
+            *PCAL_sector = rge_get_double(calorimeter, "sector", i);
         }
         else if (layer == ECOU_LYR || layer == ECIN_LYR) continue;
         else {
@@ -664,9 +673,9 @@ static int run(
             )) return 1;
 
             //Get PCAL distances to each side
-            double PCAL_U, PCAL_V, PCAL_W;
+            double PCAL_U, PCAL_V, PCAL_W, PCAL_x, PCAL_y, PCAL_z, PCAL_sector;
             if (get_pcal_distance(
-                    &bcal, pindex, &PCAL_U, &PCAL_V, &PCAL_W
+                    &bcal, pindex, &PCAL_U, &PCAL_V, &PCAL_W, &PCAL_x, &PCAL_y, &PCAL_z, &PCAL_sector
             )) return 1;
 
             //Get DC edge distances for each region
@@ -686,6 +695,7 @@ static int run(
 
             // Get miscellaneous data.
             int status  = rge_get_double(&bpart, "status", pindex);
+            int chi2pid  = rge_get_double(&bpart, "chi2pid", pindex);
             double chi2 = rge_get_double(&btrk,  "chi2",   pos);
             double ndf  = rge_get_double(&btrk,  "NDF",    pos);
 
@@ -704,10 +714,11 @@ static int run(
             Float_t arr[RGE_VARS_SIZE];
             if (rge_fill_ntuples_arr(
                     arr, part_trigger, part_trigger, run_no, event, start_time, weight,
-                    status, energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN,
+                    status, energy_beam, chi2pid, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN,
                     energy_ECOU, time_tof, path_tof, time_cal, path_cal,
                     nphe_LTCC, nphe_HTCC, PCAL_U, PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge,
-                    DC_R1_x, DC_R1_y, DC_R1_z, DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z
+                    DC_R1_x, DC_R1_y, DC_R1_z, DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z,
+                    PCAL_x, PCAL_y, PCAL_z
             )) return 1;
 
             tree_out->Fill(arr);
@@ -757,9 +768,9 @@ static int run(
                 continue; 
 
             //Get PCAL distances to each side
-            double PCAL_U, PCAL_V, PCAL_W;
+            double PCAL_U, PCAL_V, PCAL_W, PCAL_x, PCAL_y, PCAL_z, PCAL_sector;
             if (get_pcal_distance(
-                    &bcal, pos, &PCAL_U, &PCAL_V, &PCAL_W
+                    &bcal, pos, &PCAL_U, &PCAL_V, &PCAL_W, &PCAL_x, &PCAL_y, &PCAL_z, &PCAL_sector
             )) return 1;
 
 
@@ -771,6 +782,7 @@ static int run(
             photon_part.px = px;
             photon_part.py = py;
             photon_part.pz = pz;
+            photon_part.sector = PCAL_sector;
             photon_part.vx = rge_get_double(&bpart, "vx", pos);
             photon_part.vy = rge_get_double(&bpart, "vy", pos);
             photon_part.vz = rge_get_double(&bpart, "vz", pos);
@@ -793,6 +805,7 @@ static int run(
             
             // status del banco de particulas
             int status = rge_get_double(&bpart, "status", pos);
+            int chi2pid  = rge_get_double(&bpart, "chi2pid", pos);
 
             //Get start time of the event
             double start_time = rge_get_double(&bevent, "startTime", 0);
@@ -801,9 +814,9 @@ static int run(
             // Nota: Pasamos photon_part como la particula, y part_trigger (el electron) como referencia
             if (rge_fill_ntuples_arr(
                     arr, photon_part, part_trigger, run_no, event, start_time, weight, status,
-                    energy_beam, -100.0, -100.0, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU, time_tof,
+                    energy_beam, chi2pid, -100.0, -100.0, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU, time_tof,
                     path_tof, time_cal, path_cal, 0, 0, PCAL_U, PCAL_V, PCAL_W,             // No Cherenkov para fotones
-                    -999, -999, -999,-999, -999, -999,-999, -999, -999,-999, -999, -999     // No DC para fotones
+                    -999, -999, -999,-999, -999, -999,-999, -999, -999,-999, -999, -999, PCAL_x, PCAL_y, PCAL_z     // No DC para fotones
             )) continue;
 
             tree_out->Fill(arr);
@@ -873,13 +886,13 @@ static int run(
             // Get energy deposited in calorimeters.
             double energy_PCAL, energy_ECIN, energy_ECOU;
             if (get_deposited_energy(
-                    &bcal, pos, &energy_PCAL, &energy_ECIN, &energy_ECOU
+                    &bcal, pindex, &energy_PCAL, &energy_ECIN, &energy_ECOU
             )) return 1;
 
             //Get PCAL distances to each side
-            double PCAL_U, PCAL_V, PCAL_W;
+            double PCAL_U, PCAL_V, PCAL_W, PCAL_x, PCAL_y, PCAL_z, PCAL_sector;
             if (get_pcal_distance(
-                    &bcal, pos, &PCAL_U, &PCAL_V, &PCAL_W
+                    &bcal, pindex, &PCAL_U, &PCAL_V, &PCAL_W, &PCAL_x, &PCAL_y, &PCAL_z, &PCAL_sector
             )) return 1;
 
             //Get DC edge distances for each region
@@ -899,6 +912,7 @@ static int run(
 
             // Get miscellaneous data.
             int status  = rge_get_double(&bpart, "status", pindex);
+            int chi2pid = rge_get_double(&bpart, "chi2pid", pindex);
             double chi2 = rge_get_double(&btrk,  "chi2",   pos);
             double ndf  = rge_get_double(&btrk,  "NDF",    pos);
 
@@ -915,10 +929,10 @@ static int run(
             Float_t arr[RGE_VARS_SIZE];
             if (rge_fill_ntuples_arr(
                     arr, part, part_trigger, run_no, event, start_time, weight, status,
-                    energy_beam, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU,
+                    energy_beam, chi2pid, chi2, ndf, fmt_nlayers, energy_PCAL, energy_ECIN, energy_ECOU,
                     time_tof, path_tof, time_cal, path_cal, nphe_LTCC, nphe_HTCC, PCAL_U,
                     PCAL_V, PCAL_W, DC_R1_edge, DC_R2_edge, DC_R3_edge, DC_R1_x, DC_R1_y, DC_R1_z,
-                    DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z
+                    DC_R2_x, DC_R2_y, DC_R2_z, DC_R3_x, DC_R3_y, DC_R3_z, PCAL_x, PCAL_y, PCAL_z
             )) return 1;
 
             tree_out->Fill(arr);

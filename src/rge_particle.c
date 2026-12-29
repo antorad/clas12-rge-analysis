@@ -315,24 +315,26 @@ int rge_set_pid(
 
 int rge_fill_ntuples_arr(
         Float_t *arr, rge_particle p, rge_particle e, int run_no, int evn,
-        double start_time, double weight, int status, double beam_E, float chi2, float ndf, int FMT_layers,
+        double start_time, double weight, int status, double beam_E, float chi2pid, float chi2, float ndf, int FMT_layers,
         double pcal_energy, double ecin_E, double ecou_E,
         double time_tof, double path_tof, double time_cal, double path_cal,
         int nphe_ltcc, int nphe_htcc, double PCAL_U, double PCAL_V, double PCAL_W,
         double DC_R1_edge, double DC_R2_edge, double DC_R3_edge, double DC_R1_x,  double DC_R1_y, double DC_R1_z,
-        double DC_R2_x, double DC_R2_y, double DC_R2_z, double DC_R3_x, double DC_R3_y, double DC_R3_z
+        double DC_R2_x, double DC_R2_y, double DC_R2_z, double DC_R3_x, double DC_R3_y, double DC_R3_z,
+        double PCAL_x, double PCAL_y, double PCAL_z
 ) {
     // Metadata.
     arr[RGE_RUNNO.addr]     = static_cast<Float_t>(run_no);
     arr[RGE_EVENTNO.addr]   = static_cast<Float_t>(evn);
     arr[RGE_BEAME.addr]     = beam_E;
     arr[RGE_START.addr]     = start_time;
-    arr[RGE_WEIGHT.addr]     = weight;
+    arr[RGE_WEIGHT.addr]    = weight;
 
     // Particle.
     arr[RGE_PID.addr]    = static_cast<Float_t>(p.pid);
     arr[RGE_CHARGE.addr] = p.charge;
     arr[RGE_STATUS.addr] = static_cast<Float_t>(status);
+    arr[RGE_CHI2PID.addr]= chi2pid;
     arr[RGE_MASS.addr]   = p.mass;
     arr[RGE_VX.addr]     = p.vx;
     arr[RGE_VY.addr]     = p.vy;
@@ -375,6 +377,9 @@ int rge_fill_ntuples_arr(
     arr[RGE_PCALU.addr] = PCAL_U;
     arr[RGE_PCALV.addr] = PCAL_V;
     arr[RGE_PCALW.addr] = PCAL_W;
+    arr[RGE_PCALX.addr] = PCAL_x;
+    arr[RGE_PCALY.addr] = PCAL_y;
+    arr[RGE_PCALZ.addr] = PCAL_z;
     arr[RGE_TIMECAL.addr] = time_cal;
     arr[RGE_PATHCAL.addr] = path_cal;
 

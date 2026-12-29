@@ -18,7 +18,7 @@
 // --+ library +----------------------------------------------------------------
 const char *RGE_VARS[RGE_VARS_SIZE] = {
         RGE_RUNNO.name, RGE_EVENTNO.name, RGE_BEAME.name, RGE_START.name, RGE_WEIGHT.name,
-        RGE_PID.name, RGE_CHARGE.name, RGE_STATUS.name, RGE_MASS.name,
+        RGE_PID.name, RGE_CHARGE.name, RGE_STATUS.name, RGE_CHI2PID.name, RGE_MASS.name,
                 RGE_VX.name, RGE_VY.name, RGE_VZ.name, RGE_VT.name, RGE_PX.name, RGE_PY.name,
                 RGE_PZ.name, RGE_P.name, RGE_THETA.name, RGE_PHI.name,
                 RGE_BETA.name, RGE_TRIGGERSTATUS.name, RGE_SECTOR.name,
@@ -29,6 +29,7 @@ const char *RGE_VARS[RGE_VARS_SIZE] = {
         RGE_DCR1Z.name, RGE_DCR2Z.name, RGE_DCR3Z.name,
         RGE_PCALE.name, RGE_ECINE.name, RGE_ECOUE.name, RGE_TOTE.name,
         RGE_PCALU.name, RGE_PCALV.name, RGE_PCALW.name,
+        RGE_PCALX.name, RGE_PCALY.name, RGE_PCALZ.name,
         RGE_TIMECAL.name, RGE_PATHCAL.name, RGE_TIMETOF.name, RGE_PATHTOF.name,
         RGE_NPHELTCC.name, RGE_NPHEHTCC.name,
         RGE_Q2.name, RGE_NU.name, RGE_XB.name, RGE_YB.name, RGE_W2.name,

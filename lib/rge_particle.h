@@ -243,12 +243,13 @@ int rge_set_pid(
  */
 int rge_fill_ntuples_arr(
         Float_t *arr, rge_particle p, rge_particle e, int run_no, int evn,
-        double start_time, double weight, int status, double beam_E, float chi2, float ndf, int FMT_layers,
+        double start_time, double weight, int status, double beam_E, float chi2pid, float chi2, float ndf, int FMT_layers,
         double pcal_energy, double ecin_E, double ecou_E,
         double time_tof, double path_tof, double time_cal, double path_cal,
         int nphe_ltcc, int nphe_htcc, double PCAL_U, double PCAL_V, double PCAL_W,
         double DC_R1_edge, double DC_R2_edge, double DC_R3_edge, double DC_R1_x, double DC_R1_y, double DC_R1_z,
-        double DC_R2_x, double DC_R2_y, double DC_R2_z, double DC_R3_x, double DC_R3_y, double DC_R3_z
+        double DC_R2_x, double DC_R2_y, double DC_R2_z, double DC_R3_x, double DC_R3_y, double DC_R3_z,
+        double PCAL_x, double PCAL_y, double PCAL_z
 );
 
 /**

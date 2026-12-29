@@ -85,7 +85,10 @@ static std::map<
         {"path",   entry_init("REC::Calorimeter::path",   FLOAT)},
         {"lu",     entry_init("REC::Calorimeter::lu",   FLOAT)},
         {"lv",     entry_init("REC::Calorimeter::lv",   FLOAT)},
-        {"lw",     entry_init("REC::Calorimeter::lw",   FLOAT)}
+        {"lw",     entry_init("REC::Calorimeter::lw",   FLOAT)},
+        {"x",      entry_init("REC::Calorimeter::x",   FLOAT)},
+        {"y",      entry_init("REC::Calorimeter::y",   FLOAT)},
+        {"z",      entry_init("REC::Calorimeter::z",   FLOAT)}
     }},
     {RGE_RECCHERENKOV, {
         {"pindex",   entry_init("REC::Cherenkov::pindex",   SHORT)},
