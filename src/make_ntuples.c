@@ -234,7 +234,7 @@ static int get_deposited_energy(
 static int get_pcal_distance(
         rge_hipobank *calorimeter, uint pindex, double *PCAL_U,
         double *PCAL_V, double *PCAL_W, double *PCAL_x,
-        double *PCAL_y, double *PCAL_z, int *PCAL_sector
+        double *PCAL_y, double *PCAL_z, double *PCAL_sector
 ) {
     *PCAL_U = -999;
     *PCAL_V = -999;
