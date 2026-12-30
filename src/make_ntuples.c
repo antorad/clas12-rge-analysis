@@ -242,7 +242,7 @@ static int get_pcal_distance(
     *PCAL_x = -999;
     *PCAL_y = -999;
     *PCAL_z = -999;
-    *PCAL_sector = -1;
+    *PCAL_sector = 0;
 
     for (uint i = 0; i < calorimeter->nrows; ++i) {
         if (rge_get_uint(calorimeter,"pindex",i) != pindex) continue;
