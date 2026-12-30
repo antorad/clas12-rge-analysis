@@ -2,8 +2,9 @@
 
 TARGET=$1
 BANKS="dc_fmt"
+DATE=$(date +%F)
 
-WORKFLOW_NAME="rge_data_tuples_${TARGET}_${BANKS}"
+WORKFLOW_NAME="rge_data_tuples_${TARGET}_${BANKS}_${DATE}"
 
 # Create workflow
 swif2 create $WORKFLOW_NAME
